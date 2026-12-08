@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA — signalmap.login&amp;signin</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      padding: 20px;
+    }
+
+    .browser-window {
+      width: 100%;
+      max-width: 920px;
+      min-height: 600px;
+      border-radius: 22px;
+      background: rgba(28, 30, 36, 0.48);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .browser-header {
+      height: 46px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .browser-controls-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .nav-icons {
+      display: flex;
+      gap: 10px;
+      opacity: 0.78;
+      font-size: 14px;
+    }
+
+    .address-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 4px 20px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .browser-controls-right {
+      display: flex;
+      gap: 12px;
+      opacity: 0.75;
+    }
+
+    .page-content {
+      flex: 1;
+      padding: 24px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 23, 30, 0.36) 0%,
+        rgba(16, 19, 26, 0.62) 100%
+      );
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .page-route-badge {
+      font-size: 12px;
+      color: #bae6fd;
+      background: rgba(186, 230, 253, 0.12);
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      padding: 26px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .auth-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .auth-header p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 4px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 18, 25, 0.65);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field-group input:focus {
+      border-color: #7dd3fc;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #090d16;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .status-box.invalid {
+      display: block;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+
+    .status-box.valid {
+      display: block;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer-brand {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .address-bar { display: none; }
+      .page-content { padding: 20px 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="browser-window">
+    <div class="browser-header">
+      <div class="browser-controls-left">
+        <div class="traffic-lights">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="nav-icons">
+          <a href="index.html" style="color:inherit;text-decoration:none;" title="Back to Page 1">&larr;</a>
+          <span>&rarr;</span>
+        </div>
+      </div>
+
+      <div class="address-bar">
+        <span>&#128274;</span>
+        <span>nexora/signalmap.login&amp;signin</span>
+      </div>
+
+      <div class="browser-controls-right">
+        <span>&#10022;</span>
+        <span>&#9776;</span>
+      </div>
+    </div>
+
+    <main class="page-content">
+      <div class="top-bar">
+        <a href="index.html" class="back-link">&larr; First Page</a>
+        <span class="page-route-badge">signalmap.login&amp;signin</span>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>NEXORA Access</h1>
+          <p>Real full name and live existing email domain required</p>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" id="tabCreate" role="tab" aria-selected="true">
+            Create Account
+          </button>
+          <button type="button" class="mode-tab" id="tabSignin" role="tab" aria-selected="false">
+            Sign In
+          </button>
+        </div>
+
+        <form id="authForm" novalidate>
+          <div class="field-group" id="nameGroup">
+            <label for="fullName">Real Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              placeholder="e.g. Karthik Nair"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="emailInput">Existing Email Address</label>
+            <input
+              type="email"
+              id="emailInput"
+              placeholder="e.g. name@gmail.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="passwordInput">Password (min 6 characters)</label>
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="Enter password"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Verify &amp; Create Account
+          </button>
+        </form>
+
+        <div id="statusBox" class="status-box" role="alert" aria-live="polite"></div>
+      </div>
+
+      <div class="footer-brand">NEXORA</div>
+    </main>
+  </div>
+
+  <script>
+    const ACCOUNTS_KEY = "nexora_verified_accounts_v1";
+    const NEW_PAGE_URL = "signalmap.home"; // Matches your main page filename (use "signalmap.home.html" if named with .html)
+
+    const BLOCKED_DOMAINS = new Set([
+      "example.com", "example.org", "example.net", "test.com", "fake.com",
+      "invalid.com", "localhost", "mailinator.com", "tempmail.com",
+      "10minutemail.com", "guerrillamail.com", "yopmail.com", "throwaway.email",
+      "getnada.com", "dispostable.com"
+    ]);
+    const BLOCKED_NAME_TOKENS = new Set([
+      "test", "testing", "fake", "dummy", "sample", "admin", "user",
+      "guest", "demo", "asdf", "qwerty", "abc", "xyz", "null", "none", "unknown"
+    ]);
+
+    let mode = "create";
+
+    const tabCreate = document.getElementById("tabCreate");
+    const tabSignin = document.getElementById("tabSignin");
+    const nameGroup = document.getElementById("nameGroup");
+    const fullNameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+
+    function showStatus(type, message) {
+      statusBox.className = `status-box ${type}`;
+      statusBox.innerHTML = message;
+    }
+
+    function clearStatus() {
+      statusBox.className = "status-box";
+      statusBox.textContent = "";
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      clearStatus();
+      const isCreate = mode === "create";
+      tabCreate.classList.toggle("active", isCreate);
+      tabSignin.classList.toggle("active", !isCreate);
+      tabCreate.setAttribute("aria-selected", String(isCreate));
+      tabSignin.setAttribute("aria-selected", String(!isCreate));
+      nameGroup.classList.toggle("hidden", !isCreate);
+      passwordInput.setAttribute("autocomplete", isCreate ? "new-password" : "current-password");
+      submitBtn.textContent = isCreate ? "Verify & Create Account" : "Verify & Sign In";
+    }
+
+    tabCreate.addEventListener("click", () => setMode("create"));
+    tabSignin.addEventListener("click", () => setMode("signin"));
+
+    function validateRealName(rawName) {
+      const cleaned = rawName.trim().replace(/\s+/g, " ");
+      if (!cleaned) {
+        return { ok: false, reason: "Invalid: Full name is required." };
+      }
+      if (cleaned.length < 3 || cleaned.length > 60) {
+        return { ok: false, reason: "Invalid: Enter a real full name (3 to 60 characters)." };
+      }
+      if (!/^[A-Za-z]+(?:[ .'-][A-Za-z]+)+$/.test(cleaned)) {
+        return { ok: false, reason: "Invalid: Enter your real first and last name using letters only." };
+      }
+      if (/(.)\1{2,}/i.test(cleaned)) {
+        return { ok: false, reason: "Invalid: Name contains unnatural repeated characters." };
+      }
+
+      const parts = cleaned.toLowerCase().split(/[\s.'-]+/).filter(Boolean);
+      if (parts.length < 2 || parts.some((p) => p.length < 2 || BLOCKED_NAME_TOKENS.has(p))) {
+        return { ok: false, reason: "Invalid: Placeholder or incomplete name is not allowed." };
+      }
+
+      return { ok: true, value: cleaned };
+    }
+
+    async function verifyExistingEmail(rawEmail) {
+      const email = rawEmail.trim().toLowerCase();
+      if (!email) {
+        return { ok: false, reason: "Invalid: Email address is required." };
+      }
+
+      const match = email.match(/^([a-z0-9.!#$%&'*+/=?^_`{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/i);
+      if (!match) {
+        return { ok: false, reason: "Invalid: Enter a properly formatted email address." };
+      }
+
+      const localPart = match[1];
+      const domain = match[2].toLowerCase();
+      const tld = domain.split(".").pop();
+
+      if (localPart.length < 2 || localPart.startsWith(".") || localPart.endsWith(".") || localPart.includes("..")) {
+        return { ok: false, reason: "Invalid: Email username format is invalid." };
+      }
+      if (!tld || tld.length < 2 || !/^[a-z]+$/.test(tld)) {
+        return { ok: false, reason: "Invalid: Email domain extension is invalid." };
+      }
+      if (BLOCKED_DOMAINS.has(domain)) {
+        return { ok: false, reason: `Invalid: "${domain}" is not an accepted real email provider.` };
+      }
+
+      try {
+        const mxRes = await fetch(
+          `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=MX`,
+          { cache: "no-store" }
+        );
+        if (mxRes.ok) {
+          const mxData = await mxRes.json();
+          if (Array.isArray(mxData.Answer) && mxData.Answer.length > 0) {
+            return { ok: true, email, domain, method: "DNS MX verified" };
+          }
+        }
+
+        const aRes = await fetch(
+          `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=A`,
+          { cache: "no-store" }
+        );
+        if (aRes.ok) {
+          const aData = await aRes.json();
+          if (Array.isArray(aData.Answer) && aData.Answer.length > 0) {
+            return { ok: true, email, domain, method: "DNS A verified" };
+          }
+        }
+
+        return {
+          ok: false,
+          reason: `Invalid: The domain "${domain}" does not exist or cannot receive emails.`
+        };
+      } catch {
+        return {
+          ok: false,
+          reason: "Invalid: Unable to verify email domain right now. Check your internet connection and retry."
+        };
+      }
+    }
+
+    function loadAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAccounts(accounts) {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+    }
+
+    function openNewPage(userName, email) {
+      localStorage.setItem(
+        "nexora_active_session",
+        JSON.stringify({ name: userName, email, loggedInAt: new Date().toISOString() })
+      );
+      setTimeout(() => {
+        window.location.href = NEW_PAGE_URL;
+      }, 650);
+    }
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearStatus();
+      submitBtn.disabled = true;
+
+      try {
+        const emailCheck = await verifyExistingEmail(emailInput.value);
+        if (!emailCheck.ok) {
+          showStatus("invalid", `<strong>Invalid</strong> — ${emailCheck.reason}`);
+          return;
+        }
+
+        const password = passwordInput.value;
+        if (password.length < 6) {
+          showStatus("invalid", "<strong>Invalid</strong> — Password must be at least 6 characters long.");
+          return;
+        }
+
+        const accounts = loadAccounts();
+
+        if (mode === "create") {
+          const nameCheck = validateRealName(fullNameInput.value);
+          if (!nameCheck.ok) {
+            showStatus("invalid", `<strong>Invalid</strong> — ${nameCheck.reason}`);
+            return;
+          }
+
+          if (accounts[emailCheck.email]) {
+            showStatus("invalid", "<strong>Invalid</strong> — An account with this email already exists. Switch to Sign In.");
+            return;
+          }
+
+          accounts[emailCheck.email] = {
+            name: nameCheck.value,
+            email: emailCheck.email,
+            password,
+            verifiedAt: new Date().toISOString()
+          };
+          saveAccounts(accounts);
+
+          showStatus(
+            "valid",
+            `<strong>Account Created</strong> — Verified <strong>${nameCheck.value}</strong> (${emailCheck.email} • ${emailCheck.method}). Opening ${NEW_PAGE_URL}...`
+          );
+          openNewPage(nameCheck.value, emailCheck.email);
+        } else {
+          const existing = accounts[emailCheck.email];
+          if (!existing) {
+            showStatus(
+              "invalid",
+              `<strong>Invalid</strong> — No registered profile found for <strong>${emailCheck.email}</strong>. Create an account first with a real name and email.`
+            );
+            return;
+          }
+          if (existing.password !== password) {
+            showStatus("invalid", "<strong>Invalid</strong> — Incorrect password for this email address.");
+            return;
+          }
+
+          showStatus(
+            "valid",
+            `<strong>Signed In</strong> — Welcome back, <strong>${existing.name}</strong> (${emailCheck.email} • ${emailCheck.method}). Opening ${NEW_PAGE_URL}...`
+          );
+          openNewPage(existing.name, emailCheck.email);
+        }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
