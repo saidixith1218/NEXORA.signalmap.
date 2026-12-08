@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXORA — signalmap.login&amp;signin</title>
+  <title>NEXORA — signalmap.login&amp;signin.html</title>
   <style>
     * {
       box-sizing: border-box;
@@ -301,14 +302,14 @@
           <span class="dot green"></span>
         </div>
         <div class="nav-icons">
-          <a href="index.html" style="color:inherit;text-decoration:none;" title="Back to Page 1">&larr;</a>
+          <a href="signalmap.firstpage.html" style="color:inherit;text-decoration:none;" title="Back to Page 1">&larr;</a>
           <span>&rarr;</span>
         </div>
       </div>
 
       <div class="address-bar">
         <span>&#128274;</span>
-        <span>nexora/signalmap.login&amp;signin</span>
+        <span>nexora/signalmap.login&amp;signin.html</span>
       </div>
 
       <div class="browser-controls-right">
@@ -319,8 +320,8 @@
 
     <main class="page-content">
       <div class="top-bar">
-        <a href="index.html" class="back-link">&larr; First Page</a>
-        <span class="page-route-badge">signalmap.login&amp;signin</span>
+        <a href="signalmap.firstpage.html" class="back-link">&larr; First Page</a>
+        <span class="page-route-badge">signalmap.login&amp;signin.html</span>
       </div>
 
       <div class="auth-card">
@@ -383,7 +384,7 @@
 
   <script>
     const ACCOUNTS_KEY = "nexora_verified_accounts_v1";
-    const NEW_PAGE_URL = "signalmap.home"; // Matches your main page filename (use "signalmap.home.html" if named with .html)
+    const NEW_PAGE_URL = "signalmap.home.html";
 
     const BLOCKED_DOMAINS = new Set([
       "example.com", "example.org", "example.net", "test.com", "fake.com",
@@ -391,6 +392,7 @@
       "10minutemail.com", "guerrillamail.com", "yopmail.com", "throwaway.email",
       "getnada.com", "dispostable.com"
     ]);
+
     const BLOCKED_NAME_TOKENS = new Set([
       "test", "testing", "fake", "dummy", "sample", "admin", "user",
       "guest", "demo", "asdf", "qwerty", "abc", "xyz", "null", "none", "unknown"
@@ -420,14 +422,25 @@
     function setMode(nextMode) {
       mode = nextMode;
       clearStatus();
+
       const isCreate = mode === "create";
+
       tabCreate.classList.toggle("active", isCreate);
       tabSignin.classList.toggle("active", !isCreate);
+
       tabCreate.setAttribute("aria-selected", String(isCreate));
       tabSignin.setAttribute("aria-selected", String(!isCreate));
+
       nameGroup.classList.toggle("hidden", !isCreate);
-      passwordInput.setAttribute("autocomplete", isCreate ? "new-password" : "current-password");
-      submitBtn.textContent = isCreate ? "Verify & Create Account" : "Verify & Sign In";
+
+      passwordInput.setAttribute(
+        "autocomplete",
+        isCreate ? "new-password" : "current-password"
+      );
+
+      submitBtn.textContent = isCreate
+        ? "Verify & Create Account"
+        : "Verify & Sign In";
     }
 
     tabCreate.addEventListener("click", () => setMode("create"));
@@ -435,22 +448,45 @@
 
     function validateRealName(rawName) {
       const cleaned = rawName.trim().replace(/\s+/g, " ");
+
       if (!cleaned) {
-        return { ok: false, reason: "Invalid: Full name is required." };
+        return {
+          ok: false,
+          reason: "Invalid: Full name is required."
+        };
       }
+
       if (cleaned.length < 3 || cleaned.length > 60) {
-        return { ok: false, reason: "Invalid: Enter a real full name (3 to 60 characters)." };
+        return {
+          ok: false,
+          reason: "Invalid: Enter a real full name (3 to 60 characters)."
+        };
       }
+
       if (!/^[A-Za-z]+(?:[ .'-][A-Za-z]+)+$/.test(cleaned)) {
-        return { ok: false, reason: "Invalid: Enter your real first and last name using letters only." };
+        return {
+          ok: false,
+          reason: "Invalid: Enter your real first and last name using letters only."
+        };
       }
+
       if (/(.)\1{2,}/i.test(cleaned)) {
-        return { ok: false, reason: "Invalid: Name contains unnatural repeated characters." };
+        return {
+          ok: false,
+          reason: "Invalid: Name contains unnatural repeated characters."
+        };
       }
 
       const parts = cleaned.toLowerCase().split(/[\s.'-]+/).filter(Boolean);
-      if (parts.length < 2 || parts.some((p) => p.length < 2 || BLOCKED_NAME_TOKENS.has(p))) {
-        return { ok: false, reason: "Invalid: Placeholder or incomplete name is not allowed." };
+
+      if (
+        parts.length < 2 ||
+        parts.some((p) => p.length < 2 || BLOCKED_NAME_TOKENS.has(p))
+      ) {
+        return {
+          ok: false,
+          reason: "Invalid: Placeholder or incomplete name is not allowed."
+        };
       }
 
       return { ok: true, value: cleaned };
@@ -458,27 +494,53 @@
 
     async function verifyExistingEmail(rawEmail) {
       const email = rawEmail.trim().toLowerCase();
+
       if (!email) {
-        return { ok: false, reason: "Invalid: Email address is required." };
+        return {
+          ok: false,
+          reason: "Invalid: Email address is required."
+        };
       }
 
-      const match = email.match(/^([a-z0-9.!#$%&'*+/=?^_`{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/i);
+      const match = email.match(
+        /^([a-z0-9.!#$%&'*+/=?^_`{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/i
+      );
+
       if (!match) {
-        return { ok: false, reason: "Invalid: Enter a properly formatted email address." };
+        return {
+          ok: false,
+          reason: "Invalid: Enter a properly formatted email address."
+        };
       }
 
       const localPart = match[1];
       const domain = match[2].toLowerCase();
       const tld = domain.split(".").pop();
 
-      if (localPart.length < 2 || localPart.startsWith(".") || localPart.endsWith(".") || localPart.includes("..")) {
-        return { ok: false, reason: "Invalid: Email username format is invalid." };
+      if (
+        localPart.length < 2 ||
+        localPart.startsWith(".") ||
+        localPart.endsWith(".") ||
+        localPart.includes("..")
+      ) {
+        return {
+          ok: false,
+          reason: "Invalid: Email username format is invalid."
+        };
       }
+
       if (!tld || tld.length < 2 || !/^[a-z]+$/.test(tld)) {
-        return { ok: false, reason: "Invalid: Email domain extension is invalid." };
+        return {
+          ok: false,
+          reason: "Invalid: Email domain extension is invalid."
+        };
       }
+
       if (BLOCKED_DOMAINS.has(domain)) {
-        return { ok: false, reason: `Invalid: "${domain}" is not an accepted real email provider.` };
+        return {
+          ok: false,
+          reason: `Invalid: "${domain}" is not an accepted real email provider.`
+        };
       }
 
       try {
@@ -486,10 +548,17 @@
           `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=MX`,
           { cache: "no-store" }
         );
+
         if (mxRes.ok) {
           const mxData = await mxRes.json();
+
           if (Array.isArray(mxData.Answer) && mxData.Answer.length > 0) {
-            return { ok: true, email, domain, method: "DNS MX verified" };
+            return {
+              ok: true,
+              email,
+              domain,
+              method: "DNS MX verified"
+            };
           }
         }
 
@@ -497,10 +566,17 @@
           `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=A`,
           { cache: "no-store" }
         );
+
         if (aRes.ok) {
           const aData = await aRes.json();
+
           if (Array.isArray(aData.Answer) && aData.Answer.length > 0) {
-            return { ok: true, email, domain, method: "DNS A verified" };
+            return {
+              ok: true,
+              email,
+              domain,
+              method: "DNS A verified"
+            };
           }
         }
 
@@ -508,6 +584,7 @@
           ok: false,
           reason: `Invalid: The domain "${domain}" does not exist or cannot receive emails.`
         };
+
       } catch {
         return {
           ok: false,
@@ -525,14 +602,22 @@
     }
 
     function saveAccounts(accounts) {
-      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      localStorage.setItem(
+        ACCOUNTS_KEY,
+        JSON.stringify(accounts)
+      );
     }
 
     function openNewPage(userName, email) {
       localStorage.setItem(
         "nexora_active_session",
-        JSON.stringify({ name: userName, email, loggedInAt: new Date().toISOString() })
+        JSON.stringify({
+          name: userName,
+          email,
+          loggedInAt: new Date().toISOString()
+        })
       );
+
       setTimeout(() => {
         window.location.href = NEW_PAGE_URL;
       }, 650);
@@ -540,19 +625,28 @@
 
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+
       clearStatus();
       submitBtn.disabled = true;
 
       try {
         const emailCheck = await verifyExistingEmail(emailInput.value);
+
         if (!emailCheck.ok) {
-          showStatus("invalid", `<strong>Invalid</strong> — ${emailCheck.reason}`);
+          showStatus(
+            "invalid",
+            `<strong>Invalid</strong> — ${emailCheck.reason}`
+          );
           return;
         }
 
         const password = passwordInput.value;
+
         if (password.length < 6) {
-          showStatus("invalid", "<strong>Invalid</strong> — Password must be at least 6 characters long.");
+          showStatus(
+            "invalid",
+            "<strong>Invalid</strong> — Password must be at least 6 characters long."
+          );
           return;
         }
 
@@ -560,13 +654,20 @@
 
         if (mode === "create") {
           const nameCheck = validateRealName(fullNameInput.value);
+
           if (!nameCheck.ok) {
-            showStatus("invalid", `<strong>Invalid</strong> — ${nameCheck.reason}`);
+            showStatus(
+              "invalid",
+              `<strong>Invalid</strong> — ${nameCheck.reason}`
+            );
             return;
           }
 
           if (accounts[emailCheck.email]) {
-            showStatus("invalid", "<strong>Invalid</strong> — An account with this email already exists. Switch to Sign In.");
+            showStatus(
+              "invalid",
+              "<strong>Invalid</strong> — An account with this email already exists. Switch to Sign In."
+            );
             return;
           }
 
@@ -576,15 +677,19 @@
             password,
             verifiedAt: new Date().toISOString()
           };
+
           saveAccounts(accounts);
 
           showStatus(
             "valid",
             `<strong>Account Created</strong> — Verified <strong>${nameCheck.value}</strong> (${emailCheck.email} • ${emailCheck.method}). Opening ${NEW_PAGE_URL}...`
           );
+
           openNewPage(nameCheck.value, emailCheck.email);
+
         } else {
           const existing = accounts[emailCheck.email];
+
           if (!existing) {
             showStatus(
               "invalid",
@@ -592,8 +697,12 @@
             );
             return;
           }
+
           if (existing.password !== password) {
-            showStatus("invalid", "<strong>Invalid</strong> — Incorrect password for this email address.");
+            showStatus(
+              "invalid",
+              "<strong>Invalid</strong> — Incorrect password for this email address."
+            );
             return;
           }
 
@@ -601,8 +710,10 @@
             "valid",
             `<strong>Signed In</strong> — Welcome back, <strong>${existing.name}</strong> (${emailCheck.email} • ${emailCheck.method}). Opening ${NEW_PAGE_URL}...`
           );
+
           openNewPage(existing.name, emailCheck.email);
         }
+
       } finally {
         submitBtn.disabled = false;
       }
