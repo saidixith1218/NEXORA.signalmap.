@@ -1,3 +1,7 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -570,25 +574,25 @@
             <div class="panel-sub">Tap a carrier to open its dedicated GitHub signal & radiation page.</div>
 
             <div class="sim-grid">
-              <a href="signalmap.jio" class="sim-card sim-jio" onclick="openCarrierPage('jio', event)">
+              <a href="signalmap.jio.html" class="sim-card sim-jio" onclick="openCarrierPage('jio', event)">
                 <span class="sim-badge">JIO</span>
                 <h3>Jio Network</h3>
                 <p>5G / 4G LTE • Radiation & Speed</p>
               </a>
 
-              <a href="signalmap.airtel" class="sim-card sim-airtel" onclick="openCarrierPage('airtel', event)">
+              <a href="signalmap.airtel.html" class="sim-card sim-airtel" onclick="openCarrierPage('airtel', event)">
                 <span class="sim-badge">AIRTEL</span>
                 <h3>Airtel Network</h3>
                 <p>5G Plus / 4G • Radiation & Speed</p>
               </a>
 
-              <a href="signalmap.vi" class="sim-card sim-vi" onclick="openCarrierPage('vi', event)">
+              <a href="signalmap.vi.html" class="sim-card sim-vi" onclick="openCarrierPage('vi', event)">
                 <span class="sim-badge">VI</span>
                 <h3>Vi Network</h3>
                 <p>4G / 5G Ready • Radiation & Speed</p>
               </a>
 
-              <a href="signalmap.bsnl" class="sim-card sim-bsnl" onclick="openCarrierPage('bsnl', event)">
+              <a href="signalmap.bsnl.html" class="sim-card sim-bsnl" onclick="openCarrierPage('bsnl', event)">
                 <span class="sim-badge">BSNL</span>
                 <h3>BSNL Network</h3>
                 <p>4G / 3G • Radiation & Speed</p>
@@ -689,10 +693,10 @@
 
   <script>
     const carrierPages = {
-      jio: { name: 'Jio', page: 'signalmap.jio' },
-      airtel: { name: 'Airtel', page: 'signalmap.airtel' },
-      vi: { name: 'Vi', page: 'signalmap.vi' },
-      bsnl: { name: 'BSNL', page: 'signalmap.bsnl' }
+      jio: { name: 'Jio', page: 'signalmap.jio.html' },
+      airtel: { name: 'Airtel', page: 'signalmap.airtel.html' },
+      vi: { name: 'Vi', page: 'signalmap.vi.html' },
+      bsnl: { name: 'BSNL', page: 'signalmap.bsnl.html' }
     };
 
     let currentProfileSim = 'vi';
@@ -788,3 +792,5 @@
   </script>
 </body>
 </html>
+
+
