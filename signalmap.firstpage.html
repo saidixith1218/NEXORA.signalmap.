@@ -1,18 +1,16 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEXORA — Check Connectivity and Signals</title>
-
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
@@ -20,8 +18,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1920&q=80')
-        center/cover no-repeat;
+      background: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       padding: 20px;
     }
 
@@ -33,39 +30,33 @@
       background: rgba(28, 30, 36, 0.45);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.25);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     .browser-header {
-      min-height: 46px;
+      height: 46px;
       padding: 0 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.72);
       font-size: 13px;
     }
 
-    .browser-controls-left,
-    .traffic-lights,
-    .nav-icons,
-    .browser-controls-right {
+    .browser-controls-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .browser-controls-left {
       gap: 14px;
     }
 
     .traffic-lights {
+      display: flex;
       gap: 7px;
     }
 
@@ -74,26 +65,32 @@
       height: 11px;
       border-radius: 50%;
     }
-
     .dot.red { background: #ff5f56; }
     .dot.yellow { background: #ffbd2e; }
     .dot.green { background: #27c93f; }
 
     .nav-icons {
+      display: flex;
+      gap: 10px;
       opacity: 0.75;
       font-size: 14px;
     }
 
     .address-bar {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 8px;
       padding: 4px 28px;
       font-size: 12px;
-      color: rgba(255,255,255,0.8);
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .browser-controls-right {
+      display: flex;
+      gap: 12px;
       opacity: 0.75;
     }
 
@@ -103,10 +100,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
       background: linear-gradient(
         180deg,
-        rgba(20,23,30,0.35),
-        rgba(16,19,26,0.58)
+        rgba(20, 23, 30, 0.35) 0%,
+        rgba(16, 19, 26, 0.58) 100%
       );
     }
 
@@ -123,9 +121,9 @@
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: rgba(255,255,255,0.86);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.86);
       font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -136,25 +134,28 @@
       height: 8px;
       border-radius: 50%;
       background: #4ade80;
-      box-shadow: 0 0 10px rgba(74,222,128,0.8);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
     }
 
     .create-profile-btn {
       padding: 10px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.34);
-      background: rgba(255,255,255,0.14);
-      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 600;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: 0.2s;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
 
     .create-profile-btn:hover {
-      background: rgba(255,255,255,0.25);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
     }
 
     .hero-center {
@@ -170,147 +171,93 @@
       width: 112px;
       height: 112px;
       border-radius: 30px;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.35),
-        0 18px 40px rgba(0,0,0,0.38);
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 18px 40px rgba(0, 0, 0, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 26px;
+      position: relative;
+    }
+
+    .logo-ring::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
     }
 
     .wifi-svg {
       width: 62px;
       height: 62px;
-      stroke: white;
+      stroke: #ffffff;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-      filter: drop-shadow(0 0 12px rgba(125,211,252,0.45));
+      filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.45));
     }
 
     .wifi-arc-1 {
-      stroke: rgba(255,255,255,0.52);
+      stroke: rgba(255, 255, 255, 0.52);
       animation: signalPulse 2.4s infinite ease-in-out;
     }
 
     .wifi-arc-2 {
-      stroke: rgba(255,255,255,0.78);
+      stroke: rgba(255, 255, 255, 0.78);
       animation: signalPulse 2.4s 0.35s infinite ease-in-out;
     }
 
     .wifi-arc-3 {
-      stroke: white;
+      stroke: #ffffff;
       animation: signalPulse 2.4s 0.7s infinite ease-in-out;
     }
 
     .wifi-core {
-      fill: white;
+      fill: #ffffff;
       stroke: none;
     }
 
     @keyframes signalPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
+      0%, 100% {
+        opacity: 0.35;
+      }
+      50% {
+        opacity: 1;
+      }
     }
 
-    h1 {
-      font-size: clamp(38px, 7vw, 65px);
-      color: white;
-      letter-spacing: 5px;
-      margin-bottom: 16px;
-      text-shadow: 0 5px 25px rgba(0,0,0,0.4);
+    .hero-title {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 14px;
     }
 
-    .subtitle {
-      color: rgba(255,255,255,0.8);
+    .hero-subtitle {
       font-size: 16px;
-      line-height: 1.7;
-      max-width: 550px;
-      margin-bottom: 30px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 520px;
+      margin-bottom: 28px;
     }
 
-    .search-box {
-      width: 100%;
-      max-width: 500px;
+    .bottom-status {
       display: flex;
-      padding: 7px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.13);
-      border: 1px solid rgba(255,255,255,0.25);
-      backdrop-filter: blur(12px);
-    }
-
-    .search-box input {
-      flex: 1;
-      min-width: 0;
-      padding: 12px;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: white;
-      font-size: 14px;
-    }
-
-    .search-box input::placeholder {
-      color: rgba(255,255,255,0.65);
-    }
-
-    .search-box button {
-      padding: 12px 20px;
-      border: none;
-      border-radius: 9px;
-      background: white;
-      color: #202530;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .bottom-text {
-      text-align: center;
-      color: rgba(255,255,255,0.65);
+      justify-content: center;
+      gap: 24px;
       font-size: 12px;
-      letter-spacing: 1px;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 10px;
-      }
-
-      .browser-window {
-        min-height: 580px;
-      }
-
-      .page-content {
-        padding: 22px 16px;
-      }
-
-      .address-bar {
-        padding: 4px 10px;
-      }
-
-      .browser-controls-right {
-        display: none;
-      }
-
-      .subtitle {
-        font-size: 14px;
-      }
-
-      .search-box button {
-        padding: 10px 13px;
-      }
+      color: rgba(255, 255, 255, 0.65);
     }
   </style>
 </head>
-
 <body>
-
   <div class="browser-window">
-
     <div class="browser-header">
       <div class="browser-controls-left">
         <div class="traffic-lights">
@@ -318,118 +265,60 @@
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-
         <div class="nav-icons">
-          <span>‹</span>
-          <span>›</span>
-          <span>↻</span>
+          <span>&#8592;</span>
+          <span>&#8594;</span>
         </div>
       </div>
-
       <div class="address-bar">
-        🔒 nexora.network
+        <span>&#128274;</span>
+        <span>nexora.signalmap.io</span>
       </div>
-
       <div class="browser-controls-right">
-        <span>⋮</span>
+        <span>+</span>
       </div>
     </div>
 
-    <main class="page-content">
-
+    <div class="page-content">
       <div class="top-bar">
         <div class="brand-tag">
           <span class="live-dot"></span>
-          NEXORA NETWORK
+          <span>NEXORA SignalMap</span>
         </div>
-
-        <button
-          class="create-profile-btn"
-          id="createProfileBtn">
-          Create Profile
-        </button>
+        <button id="createProfileBtn" class="create-profile-btn">Create Profile</button>
       </div>
 
-      <section class="hero-center">
-
+      <div class="hero-center">
         <div class="logo-ring">
-          <svg class="wifi-svg"
-               viewBox="0 0 64 64"
-               xmlns="http://www.w3.org/2000/svg">
-
-            <path class="wifi-arc-1"
-                  stroke-width="4"
-                  d="M5 22 Q32 -2 59 22"/>
-
-            <path class="wifi-arc-2"
-                  stroke-width="4"
-                  d="M13 32 Q32 15 51 32"/>
-
-            <path class="wifi-arc-3"
-                  stroke-width="4"
-                  d="M22 42 Q32 33 42 42"/>
-
-            <circle class="wifi-core"
-                    cx="32"
-                    cy="52"
-                    r="4"/>
+          <svg class="wifi-svg" viewBox="0 0 24 24" stroke-width="2">
+            <path class="wifi-arc-1" d="M2 8.82a15 15 0 0 1 20 0" />
+            <path class="wifi-arc-2" d="M5 12.859a10 10 0 0 1 14 0" />
+            <path class="wifi-arc-3" d="M8.5 16.429a5 5 0 0 1 7 0" />
+            <circle class="wifi-core" cx="12" cy="20" r="1.2" />
           </svg>
         </div>
-
-        <h1>NEXORA</h1>
-
-        <p class="subtitle">
-          Check connectivity, explore network signals,
-          and discover the best network experience around you.
+        <h1 class="hero-title">Check Connectivity &amp; Signals</h1>
+        <p class="hero-subtitle">
+          Map real-time network strength, monitor dead zones, and share crowdsourced coverage insights across your area.
         </p>
-
-        <div class="search-box">
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Search network or enter your query...">
-
-          <button id="searchBtn">
-            Search
-          </button>
-        </div>
-
-      </section>
-
-      <div class="bottom-text">
-        CONNECTIVITY • SIGNALS • NETWORK INTELLIGENCE
       </div>
 
-    </main>
+      <div class="bottom-status">
+        <span>5G / LTE Ready</span>
+        <span>&bull;</span>
+        <span>Live Telemetry</span>
+        <span>&bull;</span>
+        <span>Global Coverage</span>
+      </div>
+    </div>
   </div>
 
   <script>
-    // Create Profile navigation
-    document.getElementById("createProfileBtn")
-      .addEventListener("click", () => {
-        window.location.href = "signalmap.login&signin.html";
-      });
-
-    // Search navigation
-    document.getElementById("searchBtn")
-      .addEventListener("click", () => {
-        const query = document.getElementById("searchInput").value.trim();
-
-        if (query) {
-          window.location.href =
-            "signalmap.home.html?query=" + encodeURIComponent(query);
-        } else {
-          window.location.href = "signalmap.home.html";
-        }
-      });
-
-    document.getElementById("searchInput")
-      .addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          document.getElementById("searchBtn").click();
-        }
-      });
+    document.getElementById("createProfileBtn").addEventListener("click", () => {
+      window.location.href = "signalmap.login&signin.html";
+    });
   </script>
-
 </body>
 </html>
+
+```
